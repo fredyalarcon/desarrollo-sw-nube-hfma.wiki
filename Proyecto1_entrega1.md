@@ -12,7 +12,7 @@
 ### Componentes
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada |
 |---------------------|-------------------------|-------------------------|
-|API | Gestiona la creación de los usuarios, generación del token y gestiona las tareas de conversión de archivos. | Python Flask, Mysql, Docker |
+|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Docker |
 |Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Docker |
 |Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ, Docker |
 
