@@ -1,6 +1,6 @@
 # Arquitectura, conclusiones y consideraciones
 
-| Tecnología asociada con el experimento​ (Desarrollo, infraestructura, almacenamiento)	| Justificación​                  |
+| Tecnologías | Justificación​                  |
 |---------------------|-------------------------|
 |Lenguajes  de programación | Python |
 |Plataforma de despliegue | Docker |
