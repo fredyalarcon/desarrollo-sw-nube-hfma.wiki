@@ -1,6 +1,12 @@
 # Arquitectura, conclusiones y consideraciones
 
-# Herramientas
+| Tecnología asociada con el experimento​ (Desarrollo, infraestructura, almacenamiento)	| Justificación​                  |
+|---------------------|-------------------------|
+|Lenguajes  de programación | Python |
+|Plataforma de despliegue | Docker |
+|Bases de datos | Mysql|
+|Librerías | MQ rabit |
+|Frameworks de desarrollo | Flask |
 
 # Vista funcional
 ## Modelo componente - conector
