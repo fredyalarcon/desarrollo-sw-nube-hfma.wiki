@@ -9,7 +9,7 @@
 |Frameworks de desarrollo | Flask |
 
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada |
-|---------------------|-------------------------|
+|---------------------|-------------------------|-------------------------|
 |API |  | Python Flask, Mysql |
 |Worker |  | Python Flask, Mysql |
 |Colas de mensajes | Gestionar los mensajes de las tareas y el procesamiento |Python Flask, RabbitMQ, Docker |
