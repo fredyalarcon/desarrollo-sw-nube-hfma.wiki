@@ -5,7 +5,7 @@
 |Lenguajes  de programación | Python |
 |Plataforma de despliegue | Docker |
 |Bases de datos | Mysql|
-|Librerías | MQ rabit |
+|Librerías colas | MQ rabit |
 |Frameworks de desarrollo | Flask |
 
 # Vista funcional
