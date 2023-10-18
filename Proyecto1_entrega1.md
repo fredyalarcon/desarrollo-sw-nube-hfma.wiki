@@ -5,14 +5,14 @@
 |Lenguajes  de programación | Python |
 |Plataforma de despliegue | Docker |
 |Bases de datos | Mysql|
-|Colas | MQ rabit |
+|Colas | RabbitMQ |
 |Frameworks de desarrollo | Flask |
 
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada |
 |---------------------|-------------------------|-------------------------|
-|API |  | Python Flask, Mysql |
-|Worker |  | Python Flask, Mysql |
-|Colas de mensajes | Gestionar los mensajes de las tareas y el procesamiento |Python Flask, RabbitMQ, Docker |
+|API |  | Python Flask, Mysql, Docker |
+|Worker |  | Python Flask, Mysql, Docker |
+|Colas de mensajes | Gestionar los mensajes de las tareas y el procesamiento |RabbitMQ, Docker |
 
 # Vista funcional
 ## Modelo componente - conector
