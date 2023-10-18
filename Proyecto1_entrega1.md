@@ -1,6 +1,7 @@
 # Arquitectura, conclusiones y consideraciones
 
-| Tecnologías | Justificación​                  |
+### Tecnologías utilizadas
+| Funcionalidad | Nombre              |
 |---------------------|-------------------------|
 |Lenguajes  de programación | Python |
 |Plataforma de despliegue | Docker |
@@ -8,6 +9,7 @@
 |Colas | RabbitMQ |
 |Frameworks de desarrollo | Flask |
 
+### Componentes
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada |
 |---------------------|-------------------------|-------------------------|
 |API |  | Python Flask, Mysql, Docker |
