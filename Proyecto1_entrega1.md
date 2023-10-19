@@ -24,7 +24,7 @@
 ## Modelo de clases
 
 ## Modelo de información
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/eb430b40-5340-4cea-9e0f-3a0a3836775b)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/26b4b53a-8ea7-4021-823a-e08368e2a3d3)
 
 # Vista de despliegue
 ## Modelo de despliegue
