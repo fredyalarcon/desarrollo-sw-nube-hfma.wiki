@@ -16,6 +16,10 @@
 |Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Docker |
 |Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ, Docker |
 
+#Vista de contexto
+## Modelo de contexto
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/8c640050-75e6-42e6-9c56-29d0739e2c5a)
+
 # Vista funcional
 ## Modelo componente - conector
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/84ef92b7-abc1-413b-9ae9-6a328cc0bdc1)
