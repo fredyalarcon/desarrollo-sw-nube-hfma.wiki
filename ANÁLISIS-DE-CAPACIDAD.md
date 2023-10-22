@@ -35,13 +35,14 @@ Vídeo mp4 de 2 megabytes.
     "username": "camilo", 
     "password": "Camilo123!" 
 } 
-
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/7c371f73-bdc1-4eb6-87b7-afa922d060a9)
  
 **Iteraciones:**  
 
 _Inicial:_ 50 peticiones para 5 usuarios concurrentes. Que se irá incrementando de 10 en 10 peticiones manteniendo 5 usuarios. Luego de encontrar los valores máximos de capacidad se ejecutarán 3 pruebas repitiendo el proceso con el fin de evitar casos anómalos.  
 
 **Configuración del sistema:** Información técnica asociada con: 
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/1b09f037-fac1-4e02-bde7-0335fd4f6da1)
 
 Podrán encontrar información completa de la arquitectura en el siguiente enlace. https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto1_entrega1 
 
