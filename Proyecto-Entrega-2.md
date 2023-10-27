@@ -10,12 +10,12 @@
 |Frameworks de desarrollo | Flask |
 
 ### Componentes
-| Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Instancia GCP |
-|---------------------|-------------------------|-------------------------|-------------------------|-------------------------|
-|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Docker | web-api |
-|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Docker | worker |
-|Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ, Docker | rabbit |
-|NFS | Recurso compartido para almacenamiento de archivos | NFS Mount | NFS |
+| Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Instancia GCP 
+|---------------------|-------------------------|-------------------------|-------------------------|-------------------------
+|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Docker | web-api 
+|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Docker | worker 
+|Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ, Docker | rabbit 
+|NFS | Recurso compartido para almacenamiento de archivos | NFS Mount | NFS 
 
 # Vista de contexto
 ## Modelo de contexto
