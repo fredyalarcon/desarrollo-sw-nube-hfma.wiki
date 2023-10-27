@@ -8,10 +8,12 @@
 |Bases de datos | Mysql|
 |Colas | RabbitMQ |
 |Frameworks de desarrollo | Flask |
+|NFS server | NFS Mount |
+|Instancias | Maquinas virtuales en GCP |
 
 ### Componentes
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Instancia GCP 
-|---------------------|-------------------------|-------------------------|-------------------------|-------------------------
+|---------------------|-------------------------|-------------------------|-------------------------
 |API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Docker | web-api 
 |Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Docker | worker 
 |Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ, Docker | rabbit 
