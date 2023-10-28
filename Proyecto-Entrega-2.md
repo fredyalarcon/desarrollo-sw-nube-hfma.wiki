@@ -36,4 +36,4 @@
 
 # Vista de despliegue
 ## Modelo de despliegue
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/d8e430f3-1e27-44f8-b114-f17e89368ed9)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/edefc7f7-0d59-41fc-a391-fb09e4baa0bf)
