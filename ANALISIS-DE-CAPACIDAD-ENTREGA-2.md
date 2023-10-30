@@ -129,33 +129,9 @@ Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% u
 
 ### Escenario Capa Backend
 
-<div ccp_infra_version='3' ccp_infra_timestamp='1698635947777' ccp_infra_user_hash='1881288353' ccp_infra_copy_id='cd6fb16f-193d-4c20-b588-151a436c4f2f' data-ccp-timestamp='1698635947777'><html><head><meta name=ProgId content=Excel.Sheet><meta name=Generator content="Microsoft Excel 15"><style>table
-	{mso-displayed-decimal-separator:"\,";
-	mso-displayed-thousand-separator:"\.";}
-tr
-	{mso-height-source:auto;}
-col
-	{mso-width-source:auto;}
-td
-	{padding-top:1px;
-	padding-right:1px;
-	padding-left:1px;
-	mso-ignore:padding;
-	color:black;
-	font-size:11.0pt;
-	font-weight:400;
-	font-style:normal;
-	text-decoration:none;
-	font-family:Calibri, sans-serif;
-	mso-font-charset:0;
-	text-align:general;
-	vertical-align:bottom;
-	border:none;
-	white-space:nowrap;
-	mso-rotate:0;}
-</style></head><body link="#0563C1" vlink="#954F72">
+Resultado de las pruebas: 
 
-Tiempo | Procesado | % CPU | RAM Mb
+Tiempo | #Archivo procesado | % CPU | RAM Mb
 -- | -- | -- | --
 1:57:57 |   | 0 | 343,9
 1:58:00 |   | 0 | 343,8
@@ -165,28 +141,28 @@ Tiempo | Procesado | % CPU | RAM Mb
 1:58:12 |   | 86,6 | 525,8
 1:58:15 |   | 49,7 | 528,2
 1:58:18 |   | 86 | 529,5
-1:58:21 | 85,2 | 85,2 | 530,2
+1:58:21 | 1 | 85,2 | 530,2
 1:58:24 |   | 49,7 | 526,9
 1:58:27 |   | 86,5 | 527,7
-1:58:30 | 67,2 | 67,2 | 428,3
+1:58:30 | 2 | 67,2 | 428,3
 1:58:33 |   | 68,5 | 528,8
 1:58:36 |   | 85,7 | 528,8
-1:58:39 | 50,8 | 50,8 | 477,9
+1:58:39 | 3 | 50,8 | 477,9
 1:58:42 |   | 84,3 | 528,2
 1:58:45 |   | 85,3 | 528,9
-1:58:48 | 49,7 | 49,7 | 525,9
+1:58:48 | 4 | 49,7 | 525,9
 1:58:51 |   | 86,4 | 526,9
 1:58:54 |   | 85,5 | 527,4
-1:58:57 | 49,3 | 49,3 | 526,1
+1:58:57 | 5 | 49,3 | 526,1
 1:59:00 |   | 85,1 | 526,6
-1:59:03 | 67,5 | 67,5 | 444,3
+1:59:03 | 6 | 67,5 | 444,3
 1:59:06 |   | 68,5 | 527
 1:59:09 |   | 85,7 | 527,2
-1:59:12 | 50,8 | 50,8 | 482,5
+1:59:12 | 7 | 50,8 | 482,5
 1:59:15 |   | 84,6 | 524,2
 1:59:18 |   | 86,9 | 524,9
 1:59:21 |   | 79,1 | 528,9
-1:59:24 | 28,8 | 28,8 | 525,9
+1:59:24 | 8 | 28,8 | 525,9
 1:59:27 |   | 60,6 | 526,3
 1:59:30 |   | 69,1 | 526,6
 1:59:33 |   | 59 | 530,6
@@ -195,7 +171,7 @@ Tiempo | Procesado | % CPU | RAM Mb
 1:59:42 |   | 63,4 | 531,3
 1:59:45 |   | 71,9 | 531,5
 1:59:48 |   | 49,8 | 531,5
-1:59:51 | 27,9 | 27,9 | 442,4
+1:59:51 | 9 | 27,9 | 442,4
 1:59:54 |   | 72,1 | 527,1
 1:59:57 |   | 75,9 | 527,4
 2:00:00 |   | 49,8 | 527,6
@@ -204,9 +180,8 @@ Tiempo | Procesado | % CPU | RAM Mb
 2:00:09 |   | 76,5 | 528,1
 2:00:13 |   | 70 | 528,1
 2:00:16 |   | 59,6 | 528,6
-2:00:19 | 78,3 | 78,3 | 528,5
+2:00:19 | 10 | 78,3 | 528,5
 
-</body></html></div>
  
 
 
