@@ -47,7 +47,7 @@ _Inicial:_ 50 peticiones para 5 usuarios concurrentes. Que se irá incrementando
 Información técnica asociada con: 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/1b09f037-fac1-4e02-bde7-0335fd4f6da1)
 
-Podrán encontrar información completa de la arquitectura en el siguiente enlace. 
+Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-2)
 
 * CPU: Intel I7 v pro 2.80 GHz 8 núcleos 
 * Memoria: 16 GB 
