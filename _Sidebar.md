@@ -5,3 +5,4 @@
 [Análisis de capacidad ](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/AN%C3%81LISIS-DE-CAPACIDAD)
 
 # Entrega 2
+[Proyecto Entrega 2](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-2)
