@@ -98,5 +98,47 @@ La conversión de archivos únicamente se realizará con archivos MP4 a AVI.
 Para la capa web se realizo la prueba de capacidad para determinar cual es la cantidad de solicitudes recurrentes que soporta la capa web de la aplicacion, en este caso para el endpoint que permite la creacion de la tarea, teniendo en cuenta las especificaciones de la prueba: El archvio a procesar es un video mp4 de 1.3 MB y se pretende convertir a avi. Para las pruebas en la capa Web se tenia desconectado el worker y las solicitudes se iban encolando, esto debido a que el worker realizara una tarea a la vez. Inicialmente se contemplaron  500 solicitudes, lanzandose 50 a la vez, de este modo se continuo escalando la prueba hasta determinar la cantidad maxima de solicitudes que soporta el servicio de creacion de tareas.
 
 **Resultados de la prueba**
+Para la primera prueba: 50 peticiones de 10 segundos (5 usuarios concurrentes por segundo) se observo un uso maximo de CPU de 9.7% uso máximo  y un  uso de memoria máximo de 4.1%.
+
+
+Para la segunda prueba se ejecutaron 200 peticiones en 10 segundos (20 usuarios concurrentes por segundo) y se observo un uso maximp de CPU del 45% uso máximo Y un uso de memoria máximo 4.4%.
+
+
+ 
+
+
+Se realizo una tercera prueba con 400 peticiones en 10 segundos (40 usuarios concurrentes por segundo) 110% uso máximo de CPU, uso de memoria máximo 6.7%. En esta prueba nos percatamos que la concurrencia de los usuarios estaba ya provocando problemas de latencia y de un uso maximo de la CPU. Esta prueba ya permitia tener indicios de la cantidad de solicitudes por segundo que podria procesar el servicio de creacion de tareas sin que se viera afectado.
+
+ 
+
+ 
+
+
+
+ 
+
+Para 600 peticiones en 10 segundos (60 usuarios concurrentes por segundo) 123% uso máximo de CPU, uso de memoria máximo 7.9%, ya se empezaron a notar problemas con la conexion a la base de datos, puesto que existian multiples conexiones abiertas. Por lo que empezo a ver mas porcentaje de solicitudes fallidas.
+
+ 
+
+ 
+
+
+Ejecutamos nuevamente con 500 
+
+500 peticiones de 10 segundos (50 usuarios concurrentes por segundo) 117% uso máximo, uso de memoria máximo 7.9% 
+
+ 
+
+Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% uso máximo, uso de memoria máximo 7% 
+ 
+
+300 peticiones de 10 segundos (30 usuarios concurrentes por segundo) 123% uso máximo, uso de memoria máximo 7.9% 
+
+ 
+
+ 
+
+Fallo el NFS por la cantidad de peticiones de pruebas realizadas. 
 
 
