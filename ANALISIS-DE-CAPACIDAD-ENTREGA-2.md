@@ -127,13 +127,16 @@ Para 600 peticiones en 10 segundos (60 usuarios concurrentes por segundo) 123% u
 Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% uso máximo, uso de memoria máximo 7% 
 
 
-### Escenario Capa Backend
+## Escenario Capa Batch (Worker)
 
-### Prueba realizada: Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del worker.  
+### Prueba realizada: 
 
- 
+Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del worker.  
 
-### Captura de los datos: con el uso de la herramienta top se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en tode se generaron las gráficas que podrá ver en la parte de abajo. 
+
+### Captura de los datos: 
+
+Con el uso de la herramienta top se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en tode se generaron las gráficas que podrá ver en la parte de abajo. 
 
  
 
@@ -163,7 +166,7 @@ La mejor manera de reducir el tiempo de conversión por archivos es con el incre
 
 También se puede concluir que ese servicio podría ser replicado en múltiples instancias con el fin de procesar múltiples archivos en paralelo.  
 
-Resultado de las pruebas: 
+### Resultado de las pruebas: 
 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/84d1dc66-ce97-4d5c-9409-54d9c33fa88e)
 
