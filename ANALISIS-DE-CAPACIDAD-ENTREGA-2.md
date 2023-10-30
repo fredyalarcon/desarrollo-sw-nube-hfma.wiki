@@ -91,3 +91,5 @@ No se va a medir lo siguiente:
 * Rendimiento de la cola RabbitMQ 
 
 La conversión de archivos únicamente se realizará con archivos MP4 a AVI. 
+
+### Resultados y conclusiones
