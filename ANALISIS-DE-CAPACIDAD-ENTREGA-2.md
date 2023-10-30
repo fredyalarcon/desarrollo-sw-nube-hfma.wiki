@@ -155,20 +155,19 @@ Con el uso de la herramienta top se capturó el uso de memoria RAM y % de uso de
 - %CPU máximo: 86% 
 
 - RAM máxima: 531 MB 
-
  
 
 #### Conclusión:  
 
 Debido a la naturaleza del servicio que se encuentra suscrito a una cola de mensajes donde cada uno es procesado de manera serial hemos notados que:  
 
-el servicio no será afectado por la alta concurrencia en el API. 
+- El servicio no será afectado por la alta concurrencia en el API. 
 
-La app usa para hacer la conversión de archivos hace uso eficiente de los recursos disponibles en la máquina. 
+- La app para hacer la conversión de archivos hace uso eficiente de los recursos disponibles en la máquina. 
 
-La mejor manera de reducir el tiempo de conversión por archivos es con el incremento de CPU. 
+- La mejor manera de reducir el tiempo de conversión por archivos es con el incremento de CPU. 
 
-También se puede concluir que ese servicio podría ser replicado en múltiples instancias con el fin de procesar múltiples archivos en paralelo.  
+- También se puede concluir que el servicio podría ser replicado en múltiples instancias con el fin de procesar múltiples archivos en paralelo para mejorar los tiempo de respuesta.  
 
 #### Resultado de las pruebas: 
 
