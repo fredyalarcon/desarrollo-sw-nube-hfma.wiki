@@ -116,12 +116,6 @@ Se realizo una tercera prueba con 400 peticiones en 10 segundos (40 usuarios con
 Se realizo otra con 500 peticiones de 10 segundos (50 usuarios concurrentes por segundo) 117% uso máximo, uso de memoria máximo 7.9% 
 
 
-### Escenario Capa Backend
- 
-
-
-
- 
 
 Para 600 peticiones en 10 segundos (60 usuarios concurrentes por segundo) 123% uso máximo de CPU, uso de memoria máximo 7.9%, ya se empezaron a notar problemas con la conexion a la base de datos, puesto que existian multiples conexiones abiertas. Por lo que empezo a ver mas porcentaje de solicitudes fallidas.
 
@@ -131,6 +125,15 @@ Para 600 peticiones en 10 segundos (60 usuarios concurrentes por segundo) 123% u
 
 
 Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% uso máximo, uso de memoria máximo 7% 
+
+
+### Escenario Capa Backend
+ 
+
+
+
+ 
+
  
 
 
