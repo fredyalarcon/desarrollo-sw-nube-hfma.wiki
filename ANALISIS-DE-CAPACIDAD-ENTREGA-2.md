@@ -98,33 +98,26 @@ La conversión de archivos únicamente se realizará con archivos MP4 a AVI.
 Para la capa web se realizo la prueba de capacidad para determinar cual es la cantidad de solicitudes recurrentes que soporta la capa web de la aplicacion, en este caso para el endpoint que permite la creacion de la tarea, teniendo en cuenta las especificaciones de la prueba: El archvio a procesar es un video mp4 de 1.3 MB y se pretende convertir a avi. Para las pruebas en la capa Web se tenia desconectado el worker y las solicitudes se iban encolando, esto debido a que el worker realizara una tarea a la vez. Inicialmente se contemplaron  500 solicitudes, lanzandose 50 a la vez, de este modo se continuo escalando la prueba hasta determinar la cantidad maxima de solicitudes que soporta el servicio de creacion de tareas.
 
 **Resultados de la prueba**
-Para la primera prueba: 50 peticiones de 10 segundos (5 usuarios concurrentes por segundo) se observo un uso maximo de CPU de 9.7% uso máximo  y un  uso de memoria máximo de 4.1%.
+Se llevó a cabo una prueba de capacidad en la capa web para determinar cuántas solicitudes recurrentes puede soportar la aplicación. Esta prueba se centró en el endpoint que permite la creación de tareas, y se llevaron a cabo consideraciones específicas.
+El archivo a procesar era un video MP4 de 1.3 MB que se pretendía convertir a formato AVI. Durante las pruebas en la capa web, el worker (trabajador) estuvo desconectado, y las solicitudes se acumularon en cola. Esto se debió a que el worker manejaría una tarea a la vez. 
+Resultados de la prueba:
+En la primera prueba, con 50 peticiones en 10 segundos (5 usuarios concurrentes por segundo), se observó un uso máximo de la CPU del 9.7% y un uso máximo de memoria del 4.1%.
+<img width="1076" alt="Screenshot 2023-10-29 at 10 30 06 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/2823a6e1-c7d0-476e-a596-2ab6a71287a1">
+
+En la segunda prueba, se ejecutaron 200 peticiones en 10 segundos (20 usuarios concurrentes por segundo) y se registró un uso máximo de CPU del 45% y un uso máximo de memoria del 4.4%.
+Con 300 peticiones de 10 segundos (30 usuarios concurrentes por segundo), se alcanzó un uso máximo de CPU del 123% y un uso máximo de memoria del 7.9%. El sistema falló en esta prueba debido a la cantidad de solicitudes realizadas.
+En la tercera prueba, con 400 peticiones en 10 segundos (40 usuarios concurrentes por segundo), se alcanzó un uso máximo de CPU del 110% y un uso máximo de memoria del 6.7%. Se observaron problemas de latencia y un uso máximo de la CPU, lo que indicó los límites de solicitudes por segundo que el servicio de creación de tareas podía manejar sin degradación.
+Otra prueba con 500 peticiones en 10 segundos (50 usuarios concurrentes por segundo) arrojó un uso máximo de CPU del 117% y un uso máximo de memoria del 7.9%.
+Finalmente, con 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo), se registró un uso máximo de CPU del 125% y un uso máximo de memoria del 7%. En este punto, comenzaron a surgir problemas de conexión a la base de datos debido a la alta cantidad de conexiones abiertas, lo que resultó en un aumento de solicitudes fallidas.
 
 
+Conclusiones
+A medida que se incrementó la cantidad de usuarios concurrentes por segundo, se observó un aumento en el uso máximo de la CPU y la memoria de la aplicación.
+Las pruebas revelaron que la aplicación pudo manejar una cierta cantidad de solicitudes concurrentes antes de experimentar problemas de rendimiento y recursos. A medida que se superan estos límites, se produjeron problemas de latencia y un mayor uso de los recursos del sistema.
+A medida que se incrementó la concurrencia, se empezaron a notar problemas con la conexión a la base de datos debido a un elevado número de conexiones abiertas. Esto provocó un aumento en el porcentaje de solicitudes fallidas.
+Los resultados indican que la aplicación requiere una planificación cuidadosa en términos de capacidad y administración de recursos para manejar un número específico de usuarios concurrentes. Estos resultados son valiosos para determinar el límite superior de concurrencia que la aplicación puede manejar sin degradación del rendimiento.
+Los problemas de recursos y de conexión a la base de datos sugieren que podría ser necesario optimizar la infraestructura y la lógica de la aplicación para manejar mejor la concurrencia y reducir el uso excesivo de recursos.
 
-Para la segunda prueba se ejecutaron 200 peticiones en 10 segundos (20 usuarios concurrentes por segundo) y se observo un uso maximp de CPU del 45% uso máximo Y un uso de memoria máximo 4.4%.
-
-
-
-
-Para 300 peticiones de 10 segundos (30 usuarios concurrentes por segundo) 123% uso máximo, uso de memoria máximo 7.9%. Fallo el NFS por la cantidad de peticiones de pruebas realizadas. 
-
-
-Se realizo una tercera prueba con 400 peticiones en 10 segundos (40 usuarios concurrentes por segundo) 110% uso máximo de CPU, uso de memoria máximo 6.7%. En esta prueba nos percatamos que la concurrencia de los usuarios estaba ya provocando problemas de latencia y de un uso maximo de la CPU. Esta prueba ya permitia tener indicios de la cantidad de solicitudes por segundo que podria procesar el servicio de creacion de tareas sin que se viera afectado.
-
- 
-Se realizo otra con 500 peticiones de 10 segundos (50 usuarios concurrentes por segundo) 117% uso máximo, uso de memoria máximo 7.9% 
-
-
-
-Para 600 peticiones en 10 segundos (60 usuarios concurrentes por segundo) 123% uso máximo de CPU, uso de memoria máximo 7.9%, ya se empezaron a notar problemas con la conexion a la base de datos, puesto que existian multiples conexiones abiertas. Por lo que empezo a ver mas porcentaje de solicitudes fallidas.
-
- 
-
- 
-
-
-Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% uso máximo, uso de memoria máximo 7% 
 
 
 ## Escenario Capa Batch (Worker)
