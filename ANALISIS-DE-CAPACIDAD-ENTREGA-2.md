@@ -95,9 +95,11 @@ La conversión de archivos únicamente se realizará con archivos MP4 a AVI.
 ## Resultados y conclusiones
 
 ### Escenario Capa Web
+
+#### Prueba realizada
 Para la capa web se realizo la prueba de capacidad para determinar cual es la cantidad de solicitudes recurrentes que soporta la capa web de la aplicacion, en este caso para el endpoint que permite la creacion de la tarea, teniendo en cuenta las especificaciones de la prueba: El archvio a procesar es un video mp4 de 1.3 MB y se pretende convertir a avi. Para las pruebas en la capa Web se tenia desconectado el worker y las solicitudes se iban encolando, esto debido a que el worker realizara una tarea a la vez. Inicialmente se contemplaron  500 solicitudes, lanzandose 50 a la vez, de este modo se continuo escalando la prueba hasta determinar la cantidad maxima de solicitudes que soporta el servicio de creacion de tareas.
 
-**Resultados de la prueba**
+#### Resultados observados y captura de datos
 Se llevó a cabo una prueba de capacidad en la capa web para determinar cuántas solicitudes recurrentes puede soportar la aplicación. Esta prueba se centró en el endpoint que permite la creación de tareas, y se llevaron a cabo consideraciones específicas.
 El archivo a procesar era un video MP4 de 1.3 MB que se pretendía convertir a formato AVI. Durante las pruebas en la capa web, el worker (trabajador) estuvo desconectado, y las solicitudes se acumularon en cola. Esto se debió a que el worker manejaría una tarea a la vez. 
 Resultados de la prueba:
@@ -121,7 +123,8 @@ Finalmente, con 800 peticiones de 10 segundos (80 usuarios concurrentes por segu
 
 
 
-Conclusiones
+####Conclusiones
+
 A medida que se incrementó la cantidad de usuarios concurrentes por segundo, se observó un aumento en el uso máximo de la CPU y la memoria de la aplicación.
 Las pruebas revelaron que la aplicación pudo manejar una cierta cantidad de solicitudes concurrentes antes de experimentar problemas de rendimiento y recursos. Este maximo ronda las 30 peticiones a la vez. A medida que se superan estos límites, se produjeron problemas de latencia y un mayor uso de los recursos del sistema.
 A medida que se incrementó la concurrencia, se empezaron a notar problemas con la conexión a la base de datos debido a un elevado número de conexiones abiertas. Esto provocó un aumento en el porcentaje de solicitudes fallidas.
@@ -169,7 +172,7 @@ La mejor manera de reducir el tiempo de conversión por archivos es con el incre
 
 También se puede concluir que ese servicio podría ser replicado en múltiples instancias con el fin de procesar múltiples archivos en paralelo.  
 
-### Resultado de las pruebas: 
+#### Resultado de las pruebas: 
 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/84d1dc66-ce97-4d5c-9409-54d9c33fa88e)
 
