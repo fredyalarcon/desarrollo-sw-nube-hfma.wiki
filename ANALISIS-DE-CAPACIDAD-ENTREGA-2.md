@@ -101,16 +101,22 @@ Para la capa web se realizo la prueba de capacidad para determinar cual es la ca
 Para la primera prueba: 50 peticiones de 10 segundos (5 usuarios concurrentes por segundo) se observo un uso maximo de CPU de 9.7% uso máximo  y un  uso de memoria máximo de 4.1%.
 
 
+
 Para la segunda prueba se ejecutaron 200 peticiones en 10 segundos (20 usuarios concurrentes por segundo) y se observo un uso maximp de CPU del 45% uso máximo Y un uso de memoria máximo 4.4%.
 
 
- 
+
+
+Para 300 peticiones de 10 segundos (30 usuarios concurrentes por segundo) 123% uso máximo, uso de memoria máximo 7.9%. Fallo el NFS por la cantidad de peticiones de pruebas realizadas. 
 
 
 Se realizo una tercera prueba con 400 peticiones en 10 segundos (40 usuarios concurrentes por segundo) 110% uso máximo de CPU, uso de memoria máximo 6.7%. En esta prueba nos percatamos que la concurrencia de los usuarios estaba ya provocando problemas de latencia y de un uso maximo de la CPU. Esta prueba ya permitia tener indicios de la cantidad de solicitudes por segundo que podria procesar el servicio de creacion de tareas sin que se viera afectado.
 
  
+Se realizo otra con 500 peticiones de 10 segundos (50 usuarios concurrentes por segundo) 117% uso máximo, uso de memoria máximo 7.9% 
 
+
+### Escenario Capa Backend
  
 
 
@@ -124,21 +130,8 @@ Para 600 peticiones en 10 segundos (60 usuarios concurrentes por segundo) 123% u
  
 
 
-Ejecutamos nuevamente con 500 
-
-500 peticiones de 10 segundos (50 usuarios concurrentes por segundo) 117% uso máximo, uso de memoria máximo 7.9% 
-
- 
-
 Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% uso máximo, uso de memoria máximo 7% 
  
 
-300 peticiones de 10 segundos (30 usuarios concurrentes por segundo) 123% uso máximo, uso de memoria máximo 7.9% 
-
- 
-
- 
-
-Fallo el NFS por la cantidad de peticiones de pruebas realizadas. 
 
 
