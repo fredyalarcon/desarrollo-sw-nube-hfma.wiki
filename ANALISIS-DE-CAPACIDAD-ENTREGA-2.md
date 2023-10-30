@@ -135,14 +135,12 @@ Los problemas de recursos y de conexión a la base de datos sugieren que podría
 
 #### Prueba realizada: 
 
-Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del worker.  
+Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del **worker**.  
 
 
 #### Captura de los datos: 
 
-Con el uso de la herramienta top se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en tode se generaron las gráficas que podrá ver en la parte de abajo. 
-
- 
+Con el uso de la herramienta **top** se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en tode se generaron las gráficas que podrá ver en la parte de abajo. 
 
 #### Resultados observados:  
 
