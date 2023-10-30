@@ -133,6 +133,7 @@ Resultado de las pruebas:
 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/84d1dc66-ce97-4d5c-9409-54d9c33fa88e)
 
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/da0ac409-fb92-42e5-8504-8db6600246d2)
 
 
 Tiempo | #Archivo procesado | % CPU | RAM Mb
