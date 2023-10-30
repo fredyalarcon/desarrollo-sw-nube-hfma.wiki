@@ -140,7 +140,7 @@ Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato 
 
 #### Captura de los datos: 
 
-Con el uso de la herramienta **top** se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en tode se generaron las gráficas que podrá ver en la parte de abajo. 
+Con el uso de la herramienta **top** se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en donde se generaron las gráficas que podrá ver en la parte de abajo. 
 
 #### Resultados observados:  
 
