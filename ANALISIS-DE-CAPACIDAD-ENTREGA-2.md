@@ -130,20 +130,20 @@ Los problemas de recursos y de conexión a la base de datos sugieren que podría
 
 
 
-## Escenario Capa Batch (Worker)
+### Escenario Capa Batch (Worker)
 
-### Prueba realizada: 
+#### Prueba realizada: 
 
 Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del worker.  
 
 
-### Captura de los datos: 
+#### Captura de los datos: 
 
 Con el uso de la herramienta top se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en tode se generaron las gráficas que podrá ver en la parte de abajo. 
 
  
 
-### Resultados observados:  
+#### Resultados observados:  
 
 - Tiempo promedio de conversión: 13 segundos 
 
@@ -157,7 +157,7 @@ Con el uso de la herramienta top se capturó el uso de memoria RAM y % de uso de
 
  
 
-### Conclusión:  
+#### Conclusión:  
 
 Debido a la naturaleza del servicio que se encuentra suscrito a una cola de mensajes donde cada uno es procesado de manera serial hemos notados que:  
 
