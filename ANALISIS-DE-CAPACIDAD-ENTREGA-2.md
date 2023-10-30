@@ -94,5 +94,9 @@ La conversión de archivos únicamente se realizará con archivos MP4 a AVI.
 
 ## Resultados y conclusiones
 
-### Capa Web
-Para la capa web se realizo la prueba de capacidad para determinar cual es la cantidad de solicitudes recurrentes 
+### Escenario Capa Web
+Para la capa web se realizo la prueba de capacidad para determinar cual es la cantidad de solicitudes recurrentes que soporta la capa web de la aplicacion, en este caso para el endpoint que permite la creacion de la tarea, teniendo en cuenta las especificaciones de la prueba: El archvio a procesar es un video mp4 de 1.3 MB y se pretende convertir a avi. Para las pruebas en la capa Web se tenia desconectado el worker y las solicitudes se iban encolando, esto debido a que el worker realizara una tarea a la vez. Inicialmente se contemplaron  500 solicitudes, lanzandose 50 a la vez, de este modo se continuo escalando la prueba hasta determinar la cantidad maxima de solicitudes que soporta el servicio de creacion de tareas.
+
+**Resultados de la prueba**
+
+
