@@ -129,6 +129,40 @@ Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% u
 
 ### Escenario Capa Backend
 
+### Prueba realizada: Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del worker.  
+
+ 
+
+### Captura de los datos: con el uso de la herramienta top se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en tode se generaron las gráficas que podrá ver en la parte de abajo. 
+
+ 
+
+### Resultados observados:  
+
+- Tiempo promedio de conversión: 13 segundos 
+
+- Tiempo máximo: 29 segundos 
+
+- Tiempo mínimo: 8 segundos 
+
+- %CPU máximo: 86% 
+
+- RAM máxima: 531 MB 
+
+ 
+
+### Conclusión:  
+
+Debido a la naturaleza del servicio que se encuentra suscrito a una cola de mensajes donde cada uno es procesado de manera serial hemos notados que:  
+
+el servicio no será afectado por la alta concurrencia en el API. 
+
+La app usa para hacer la conversión de archivos hace uso eficiente de los recursos disponibles en la máquina. 
+
+La mejor manera de reducir el tiempo de conversión por archivos es con el incremento de CPU. 
+
+También se puede concluir que ese servicio podría ser replicado en múltiples instancias con el fin de procesar múltiples archivos en paralelo.  
+
 Resultado de las pruebas: 
 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/84d1dc66-ce97-4d5c-9409-54d9c33fa88e)
