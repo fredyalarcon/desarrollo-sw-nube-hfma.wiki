@@ -45,7 +45,7 @@ _Inicial:_ 50 peticiones para 5 usuarios concurrentes. Que se irá incrementando
 ### Configuración del sistema
 
 Información técnica asociada con: 
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/1b09f037-fac1-4e02-bde7-0335fd4f6da1)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/2e59b5ed-80a1-4774-b4c4-6cedba38ab79)
 
 Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-2)
 
