@@ -55,13 +55,15 @@ Podrán encontrar información completa de la arquitectura en el siguiente enlac
  
 - Base de datos en Cloud SQL (MySQL 8.0) 1 vCPU y 10 GB de almacenamiento
 
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/734125c0-7292-42fc-8bb5-d2ba15cf90c9)
+
 ### Herramientas para la prueba
 
 * **Apache JMeter Version 5.6.2:**: es una herramienta de código abierto desarrollada por la Apache Software Foundation y se utiliza principalmente para probar el rendimiento de aplicaciones web y servicios. 
 
 * **Aplication performance management (APM) TOP Versión 4.0.4 y HTOP Versión 3.2.2.:**Herramienta para identificar el nivel de utilización de la infraestructura que soporta la aplicación como porcentajes de CPU, memoria, I/O, etc. Con el siguiente comando permite escribir los porcentajes de utilización de los recursos para un proceso especifico (Flash APP), cada segundo dentro de un archivo txt, este comando será ejecutado al mismo tiempo que la prueba realizada por JMeter en la instancia de capa Web (API) en GCP: 
 
-`top -p 64329 -n 10 -b > top-output.txt`
+`top -p 64329 -n 100 -b > top-output.txt`
 
 * Para reportes se utilizará como herramienta Excel y las graficas obtenidas por JMeter. 
 
