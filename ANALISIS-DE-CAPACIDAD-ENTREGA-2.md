@@ -131,6 +131,10 @@ Para 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo) 125% u
 
 Resultado de las pruebas: 
 
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/84d1dc66-ce97-4d5c-9409-54d9c33fa88e)
+
+
+
 Tiempo | #Archivo procesado | % CPU | RAM Mb
 -- | -- | -- | --
 1:57:57 |   | 0 | 343,9
