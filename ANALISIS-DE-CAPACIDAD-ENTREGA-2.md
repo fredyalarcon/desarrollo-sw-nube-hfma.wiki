@@ -24,7 +24,7 @@ Criterios de aceptación
 
 Datos de prueba.  
 
-Vídeo mp4 de 2 megabytes. 
+Vídeo mp4 de 1,30 MB. 
 
 { 
     "username": "fredy", 
