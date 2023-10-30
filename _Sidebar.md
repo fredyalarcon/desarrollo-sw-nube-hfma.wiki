@@ -1,4 +1,6 @@
 [Home](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki)
 # Entrega 1
 [Proyecto Entrega 1](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto1_entrega1)
+[Análisis de capacidad ](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/AN%C3%81LISIS-DE-CAPACIDAD)
+
 # Entrega 2
