@@ -115,6 +115,7 @@ Con 400 peticiones en 10 segundos (40 usuarios concurrentes por segundo), se alc
 Otra prueba con 500 peticiones en 10 segundos (50 usuarios concurrentes por segundo) arrojó un uso máximo de CPU del 117% y un uso máximo de memoria del 7.9%. Adicionalmente se realizo una segunda prueba con 300 peticiones en 10 segundos (50 usuarios concurrentes por segundo), se alcanzó un uso máximo de CPU del 123% y un uso máximo de memoria del 7.9%. El sistema falló en esta prueba debido a la cantidad de solicitudes realizadas.
 <img width="1069" alt="Screenshot 2023-10-29 at 10 31 54 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/fe033180-1006-47e1-9725-10d1eae808dc">
 
+
 Finalmente, con 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo), se registró un uso máximo de CPU del 125% y un uso máximo de memoria del 7%. En este punto, comenzaron a surgir problemas de conexión a la base de datos debido a la alta cantidad de conexiones abiertas, lo que resultó en un aumento de solicitudes fallidas.
 <img width="1091" alt="Screenshot 2023-10-29 at 10 31 34 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/729daee2-d993-4610-a260-e83b4f0cb27d">
 
