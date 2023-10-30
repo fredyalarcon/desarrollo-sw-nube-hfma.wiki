@@ -60,11 +60,11 @@ Podrán encontrar información completa de la arquitectura en el siguiente enlac
 
 * **Aplication performance management (APM) TOP Versión 4.0.4 y HTOP Versión 3.2.2.:**Herramienta para identificar el nivel de utilización de la infraestructura que soporta la aplicación como porcentajes de CPU, memoria, I/O, etc. Con el siguiente comando permite escribir los porcentajes de utilización de los recursos para un proceso especifico (Flash APP), cada segundo dentro de un archivo txt, este comando será ejecutado al mismo tiempo que la prueba realizada por JMeter en la instancia de capa Web (API) en GCP: 
 
-> > **top -p 64329 -n 10 -b > top-output.txt**
+> **top -p 64329 -n 10 -b > top-output.txt**
 
-Para reportes se utilizará como herramienta Excel y las graficas obtenidas por JMeter. 
+* Para reportes se utilizará como herramienta Excel y las graficas obtenidas por JMeter. 
 
-**Métricas de evaluación**
+### Métricas de evaluación
 
 Las métricas que se evaluarán durante las pruebas incluyen: 
 
@@ -80,7 +80,7 @@ Las métricas que se evaluarán durante las pruebas incluyen:
 
 * Porcentaje de utilización de los recursos de cómputo. 
 
-**Riesgos.** 
+### Riesgos
 
 No se va a medir lo siguiente: 
 
@@ -121,7 +121,7 @@ Finalmente, con 800 peticiones de 10 segundos (80 usuarios concurrentes por segu
 
 
 
-####Conclusiones
+#### Conclusiones
 
 A medida que se incrementó la cantidad de usuarios concurrentes por segundo, se observó un aumento en el uso máximo de la CPU y la memoria de la aplicación.
 Las pruebas revelaron que la aplicación pudo manejar una cierta cantidad de solicitudes concurrentes antes de experimentar problemas de rendimiento y recursos. Este maximo ronda las 30 peticiones a la vez. A medida que se superan estos límites, se produjeron problemas de latencia y un mayor uso de los recursos del sistema.
