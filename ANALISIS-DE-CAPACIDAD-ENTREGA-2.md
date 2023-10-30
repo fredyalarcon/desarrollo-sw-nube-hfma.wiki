@@ -56,15 +56,13 @@ Sistema Operativo: Windows 10
 
 **Herramientas para la prueba.** 
 
-**Apache Benchmark (AB) Versión 2.3.:** Herramienta de gestión de pruebas para recolección de métricas de procesamiento y tiempo de respuesta. 
+**Apache JMeter Version 5.6.2:**: es una herramienta de código abierto desarrollada por la Apache Software Foundation y se utiliza principalmente para probar el rendimiento de aplicaciones web y servicios. 
 
 **Aplication performance management (APM) TOP Versión 4.0.4 y HTOP Versión 3.2.2.:**Herramienta para identificar el nivel de utilización de la infraestructura que soporta la aplicación como porcentajes de CPU, memoria, I/O, etc. 
 
 Con el siguiente comando permite escribir los porcentajes de utilización de los recursos para un proceso especifico (Flash APP), cada segundo dentro de un archivo txt, este comando será ejecutado al mismo tiempo que la prueba realizada por AB: 
 
 **top -p 64329 -n 10 -b > top-output.txt**
-
-**Gnuplot Versión 5.4.:**Aplicación de comandos de consola para visualización de dos o tes dimensiones.  
 
 Para reportes se utilizará como herramienta Excel. 
 
