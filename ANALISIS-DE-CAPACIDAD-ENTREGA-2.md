@@ -49,10 +49,11 @@ Información técnica asociada con:
 
 Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-2)
 
-* CPU: Intel I7 v pro 2.80 GHz 8 núcleos 
-* Memoria: 16 GB 
-* Almacenamiento: 980 GB 
-* Sistema Operativo: Windows 10  
+- Cada maquina virtual es del tipo [e2-small](https://gcloud-compute.com/e2-small.html) (2 vCPU, 2 GB de RAM y 10 GM de almacenamiento) 
+
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/180a4a89-bbc7-4ec6-b59b-2ee09124ae6f)
+ 
+- Base de datos en Cloud SQL (MySQL 8.0) 1 vCPU y 10 GB de almacenamiento
 
 ### Herramientas para la prueba
 
