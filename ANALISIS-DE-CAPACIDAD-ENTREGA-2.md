@@ -27,15 +27,15 @@ Se va a probar el end point más importante del API que es la creación de tarea
 
 Vídeo mp4 de 1,30 MB. 
 
-{ 
-    "username": "fredy", 
-    "password": "Fredy123!" 
-} 
+`{ `
+    `"username": "fredy", `
+    `"password": "Fredy123!" `
+`} `
 
-{ 
-    "username": "camilo", 
-    "password": "Camilo123!" 
-} 
+`{ `
+    `"username": "camilo", `
+    `"password": "Camilo123!" `
+`} `
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/7c371f73-bdc1-4eb6-87b7-afa922d060a9)
  
 ### Iteraciones
