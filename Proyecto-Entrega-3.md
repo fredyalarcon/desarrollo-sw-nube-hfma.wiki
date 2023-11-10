@@ -4,20 +4,21 @@
 | Funcionalidad | Nombre              |
 |---------------------|-------------------------|
 |Lenguajes  de programación | Python | 
-|Plataforma de despliegue | Docker |
 |Bases de datos | Mysql|
 |Colas | RabbitMQ |
 |Frameworks de desarrollo | Flask |
-|NFS server | NFS Mount |
+|Servicio de almacenamiento archivos | Cloud Storage |
 |Instancias | Maquinas virtuales en GCP |
+|Instancia Base de datos| Google Cloud SQL |
+|Balanceador de carga| External Application Load Balancer GCP |
 
 ### Componentes
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Instancia GCP 
 |---------------------|-------------------------|-------------------------|-------------------------
-|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Docker | web-api 
-|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Docker | worker 
-|Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ, Docker | rabbit 
-|NFS | Recurso compartido para almacenamiento de archivos | NFS Mount | NFS 
+|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, VMs GCP, load balancer | web-api 
+|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, VMs GCP | worker 
+|Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ | rabbit 
+|Almacenamiento | Recurso compartido para almacenamiento de archivos | Cloud Storage | Cloud Storage 
 
 # Vista de contexto
 ## Modelo de contexto
