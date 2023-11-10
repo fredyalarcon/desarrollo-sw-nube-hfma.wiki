@@ -2,8 +2,8 @@
 
 ## Plan de pruebas 
 
-###Objetivo
- Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos en situaciones de alta carga.  
+### Objetivo
+Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos en situaciones de alta carga con las modificaciones que se realizan utilizando funcionalidad propias de la nube.  
 
 ### Objetivos específicos
 
@@ -20,8 +20,6 @@ Se va a probar el end point más importante del API que es la creación de tarea
 ### Tipos de pruebas
 
 **Pruebas de capacidad:** Determinar el número de usuarios y transacciones que soporta el API en el proceso de creación de creación de tareas, además determinar el número de usuario y transacciones que soporta el worker para el proceso de conversión de archivos. 
-
-
 
 ### Datos de prueba.  
 
