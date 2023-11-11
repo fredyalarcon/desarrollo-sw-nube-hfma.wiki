@@ -26,7 +26,7 @@
 
 # Vista funcional
 ## Modelo componente - conector
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/80984faa-7765-414a-bab2-14110f89a622)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/ca349042-7881-4675-accc-be0f9b014668)
 
 # Vista información
 ## Modelo de clases
