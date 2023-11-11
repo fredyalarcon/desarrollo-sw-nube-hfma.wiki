@@ -43,9 +43,9 @@ _Inicial:_ 50 peticiones para 5 usuarios concurrentes. Que se irá incrementando
 ### Configuración del sistema
 
 Información técnica asociada con: 
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/2e59b5ed-80a1-4774-b4c4-6cedba38ab79)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/216e14e0-9fef-4fe3-86ea-bad4dc58091e)
 
-Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-2)
+Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-3)
 
 - Cada maquina virtual es del tipo [e2-small](https://gcloud-compute.com/e2-small.html) (2 vCPU, 2 GB de RAM y 10 GM de almacenamiento) 
 
