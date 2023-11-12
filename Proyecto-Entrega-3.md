@@ -8,7 +8,7 @@
 |Colas | RabbitMQ |
 |Frameworks de desarrollo | Flask |
 |Servicio de almacenamiento archivos | Cloud Storage |
-|Instancias | Maquinas virtuales en GCP |
+|Instancias | Máquinas virtuales en GCP |
 |Instancia Base de datos| Google Cloud SQL |
 |Balanceador de carga| External Application Load Balancer GCP |
 
@@ -19,6 +19,7 @@
 |Worker | Procesa la conversión del archivo. | Python Flask, Mysql, VMs GCP | worker 
 |Colas de mensajes | Gestionar los mensajes de las tareas para que puedan ser procesadas |RabbitMQ | rabbit 
 |Almacenamiento archivos| Recurso compartido para almacenamiento de archivos | Cloud Storage | Cloud Storage 
+|HTTP Load Balancer| Recurso de red que balancea la carga entre las instancias activas de la capa web| Load Balancing | Load Balancer 
 
 # Vista de contexto
 ## Modelo de contexto
@@ -38,3 +39,22 @@
 # Vista de despliegue
 ## Modelo de despliegue
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/1b7df1fc-3ba8-42ae-8da1-75b251454574)
+
+# Consideraciones
+- A continuación, se muestran las reglas definidas de autoescalamiento.
+ 
+![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/7c1fd5e8-99ea-4ea5-bdf8-e73009ab1077)
+
+- La seña de autoescalamiento es 60% de usabilidad de la CPU, este valor fue resultado de las pruebas de la semana pasada donde se evidenció que por encima del 60% las peticiones fallaban en una sola instancia.
+
+- El número mínimo de instancias para las pruebas es uno y con máximo de 3.
+
+- El load balancer usa como frontend una ip estática reservada.
+
+- El load balancer usa como backend un instance group que contiene las instancias de la capa web.
+
+- También se implementó un nuevo endpoint para el health check.
+
+![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/ebb29993-6d4a-4ffd-9cf4-8a19a35e0bf1)
+
+
