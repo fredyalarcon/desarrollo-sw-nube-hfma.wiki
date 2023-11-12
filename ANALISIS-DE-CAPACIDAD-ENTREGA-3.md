@@ -9,7 +9,7 @@ Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos
 
 * Determinar la cantidad máxima de usuarios, solicitudes o tareas de conversión que la aplicación puede manejar antes de que se produzcan problemas de rendimiento o errores.  
 
-* Determinar la capacidad del sistema de colas para gestionar tareas en lotes. 
+* Determinar la capacidad del Cloud Storage para la persistencia de los vídeos a convertir. 
 
 * Determinar la cantidad máxima de solicitudes de tareas de conversión concurrentes por segundos para el API. 
 
@@ -19,7 +19,7 @@ Se va a probar el end point más importante del API que es la creación de tarea
 
 ### Tipos de pruebas
 
-**Pruebas de capacidad:** Determinar el número de usuarios y transacciones que soporta el API en el proceso de creación de creación de tareas, además determinar el número de usuario y transacciones que soporta el worker para el proceso de conversión de archivos. 
+**Pruebas de estrés:** Para esto se generará carga constante con un número fijo de usuarios concurrentes que irán aumentando en el tiempo con el fin de determinar el número de usuario y transacciones que soporta la capa web. 
 
 ### Datos de prueba.  
 
@@ -38,32 +38,50 @@ Vídeo mp4 de 1,30 MB.
  
 ### Iteraciones
 
-_Inicial:_ 50 peticiones para 5 usuarios concurrentes. Que se irá incrementando de 10 en 10 peticiones manteniendo 5 usuarios. Luego de encontrar los valores máximos de capacidad se ejecutarán 3 pruebas repitiendo el proceso con el fin de evitar casos anómalos.  
+La prueba total durará 60 minutos y se empezará con un usuario concurrente por segundo haciendo uso de la herramienta jmeter, la cantidad de usuarios concurrentes irá aumentando de la siguiente manera:
+
+| Tiempo | N° Usuarios por segundo |
+|--------------------------|--------|
+|00:00|1|
+|05:00|2|
+|10:00|3|
+|15:00|4|
+|20:00|5|
+|25:00|6|
+|30:00|7|
+|35:00|8|
+|40:00|9|
+|45:00|10|
+|50:00|11|
+|55:00|12|
+|60:00|13|
 
 ### Configuración del sistema
 
 Información técnica asociada con: 
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/216e14e0-9fef-4fe3-86ea-bad4dc58091e)
+
+![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/62857766-78e7-4c91-ab65-ae2100163e86)
 
 Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-3)
 
 - Cada maquina virtual es del tipo [e2-small](https://gcloud-compute.com/e2-small.html) (2 vCPU, 2 GB de RAM y 10 GM de almacenamiento) 
 
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/180a4a89-bbc7-4ec6-b59b-2ee09124ae6f)
+![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/bfbb667d-21ce-46b3-a66b-aac29d79f602)
+
  
 - Base de datos en Cloud SQL (MySQL 8.0) 1 vCPU y 10 GB de almacenamiento
 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/734125c0-7292-42fc-8bb5-d2ba15cf90c9)
 
+- Almacenamiento de archivos Cloud Storage 
+
+![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/d143119c-6126-419e-9054-d6c3b1fedc30)
+
 ### Herramientas para la prueba
 
 * **Apache JMeter Version 5.6.2:**: es una herramienta de código abierto desarrollada por la Apache Software Foundation y se utiliza principalmente para probar el rendimiento de aplicaciones web y servicios. 
 
-* **Aplication performance management (APM) TOP Versión 4.0.4 y HTOP Versión 3.2.2.:**Herramienta para identificar el nivel de utilización de la infraestructura que soporta la aplicación como porcentajes de CPU, memoria, I/O, etc. Con el siguiente comando permite escribir los porcentajes de utilización de los recursos para un proceso especifico (Flash APP), cada segundo dentro de un archivo txt, este comando será ejecutado al mismo tiempo que la prueba realizada por JMeter en la instancia de capa Web (API) en GCP: 
-
-`top -p 64329 -n 100 -b > top-output.txt`
-
-* Para reportes se utilizará como herramienta Excel y las graficas obtenidas por JMeter. 
+* **Monitoring Instance Group:**: Esta herramienta de GCP nos permite realizar un monitoreo sobre los recursos en uso en el grupo de instancias. La herramienta nos muestra métricas como % de utilización de CPU, número de instancias, uso de red, entre otras. 
 
 ### Métricas de evaluación
 
@@ -89,6 +107,8 @@ No se va a medir lo siguiente:
 
 * Rendimiento de la cola RabbitMQ 
 
+* Las pruebas se van a realizar con archivos de tamaño de 1,3 MB debido a que la herramienta seleccionada(Jmeter) para realizar las solicitudes afecta las pruebas cuando se envían archivos de gran tamaño(10MB).
+
 La conversión de archivos únicamente se realizará con archivos MP4 a AVI. 
 
 ## Resultados y conclusiones
@@ -96,41 +116,11 @@ La conversión de archivos únicamente se realizará con archivos MP4 a AVI.
 ### Escenario Capa Web
 
 #### Prueba realizada
-Para la capa web se realizo la prueba de capacidad para determinar cual es la cantidad de solicitudes recurrentes que soporta la capa web de la aplicacion, en este caso para el endpoint que permite la creacion de la tarea, teniendo en cuenta las especificaciones de la prueba: El archvio a procesar es un video mp4 de 1.3 MB y se pretende convertir a avi. Para las pruebas en la capa Web se tenia desconectado el worker y las solicitudes se iban encolando, esto debido a que el worker realizara una tarea a la vez. Inicialmente se contemplaron  500 solicitudes, lanzandose 50 a la vez, de este modo se continuo escalando la prueba hasta determinar la cantidad maxima de solicitudes que soporta el servicio de creacion de tareas.
-
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/c412b2d2-e862-4aa5-a34f-facf4aeefceb)
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/fe24810f-a2da-4d46-8712-003062e70e7f)
-
-
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/421933c4-1a79-4e31-9596-42dafd867ae3)
-
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/91e313eb-1589-4600-8d20-b835c3336123)
-
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/d30c8155-b304-4d63-ba92-b69792391ecd)
-
-
+Para la capa web se realizo la prueba de estrés para determinar cual es la cantidad de solicitudes recurrentes que soporta la capa web de la aplicación con autoescalamiento, en este caso para el endpoint que permite la creación de la tarea, teniendo en cuenta las especificaciones de la prueba: El archivo a procesar es un video mp4 de 1.3 MB y se pretende convertir a formato avi. Para las pruebas en la capa Web se tenia desconectado el worker y las solicitudes se iban encolando, esto debido a que el worker realizará una tarea a la vez.
 
 #### Resultados observados y captura de datos
-Se llevó a cabo una prueba de capacidad en la capa web para determinar cuántas solicitudes recurrentes puede soportar la aplicación. Esta prueba se centró en el endpoint que permite la creación de tareas, y se llevaron a cabo consideraciones específicas.
-El archivo a procesar era un video MP4 de 1.3 MB que se pretendía convertir a formato AVI. Durante las pruebas en la capa web, el worker (trabajador) estuvo desconectado, y las solicitudes se acumularon en cola. Esto se debió a que el worker manejaría una tarea a la vez. 
-Resultados de la prueba:
-En la primera prueba, con 50 peticiones en 10 segundos (5 usuarios concurrentes por segundo), se observó un uso máximo de la CPU del 9.7% y un uso máximo de memoria del 4.1%.
-<img width="1076" alt="Screenshot 2023-10-29 at 10 30 06 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/2823a6e1-c7d0-476e-a596-2ab6a71287a1">
 
-En la segunda prueba, se ejecutaron 200 peticiones en 10 segundos (20 usuarios concurrentes por segundo) y se registró un uso máximo de CPU del 45% y un uso máximo de memoria del 4.4%.
-<img width="1096" alt="Screenshot 2023-10-29 at 10 30 31 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/79cd29f0-3fd8-4314-a495-6ea9874d1ad8">
-
-
-
-Con 400 peticiones en 10 segundos (40 usuarios concurrentes por segundo), se alcanzó un uso máximo de CPU del 110% y un uso máximo de memoria del 6.7%. Se observaron problemas de latencia y un uso máximo de la CPU, lo que indicó los límites de solicitudes por segundo que el servicio de creación de tareas podía manejar sin degradación.
-<img width="1083" alt="Screenshot 2023-10-29 at 10 30 43 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/06d1288f-ca26-44f1-a256-bf143a76b75a">
-
-Otra prueba con 500 peticiones en 10 segundos (50 usuarios concurrentes por segundo) arrojó un uso máximo de CPU del 117% y un uso máximo de memoria del 7.9%. Adicionalmente se realizo una segunda prueba con 300 peticiones en 10 segundos (50 usuarios concurrentes por segundo), se alcanzó un uso máximo de CPU del 123% y un uso máximo de memoria del 7.9%. El sistema falló en esta prueba debido a la cantidad de solicitudes realizadas.
-<img width="1069" alt="Screenshot 2023-10-29 at 10 31 54 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/fe033180-1006-47e1-9725-10d1eae808dc">
-
-
-Finalmente, con 800 peticiones de 10 segundos (80 usuarios concurrentes por segundo), se registró un uso máximo de CPU del 125% y un uso máximo de memoria del 7%. En este punto, comenzaron a surgir problemas de conexión a la base de datos debido a la alta cantidad de conexiones abiertas, lo que resultó en un aumento de solicitudes fallidas.
-<img width="1091" alt="Screenshot 2023-10-29 at 10 31 34 PM" src="https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/147674424/729daee2-d993-4610-a260-e83b4f0cb27d">
+![image (1)](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/52992d32-d824-4680-baef-665699e5b78e)
 
 
 
