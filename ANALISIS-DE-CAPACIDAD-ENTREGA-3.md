@@ -122,12 +122,40 @@ Para la capa web se realizo la prueba de estrés para determinar cual es la cant
 
 ![image (1)](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/52992d32-d824-4680-baef-665699e5b78e)
 
+| Tiempo | N° Usuarios por segundo | Resultados Observados |
+|--------------------------|--------|----------|
+|00:00|1|En estos primeros 5 minutos un usuario concurrente por segundo la aplicación supero la métrica del uso del 60% de CPU y el grupo autoescaló a 2 instancias.|
+|05:00|2|Luego de aumentar a 2 usuarios por segundo las dos instancias soportaron la carga sin ningún problema.|
+|10:00|3|Luego de aumentar a 3 usuarios por segundo las dos instancias soportaron la carga sin ningún problema.|
+|15:00|4|Luego de aumentar a 4 usuarios por segundo la aplicación supero la métrica del uso del 120% de CPU y el grupo autoescaló a 3 instancias. La aplicación sigue funcionando sin problemas.|
+|20:00|5|Luego de aumentar a 5 usuarios por segundo la aplicación en algunos casos supero la métrica del uso del 180% de CPU y la aplicación generaba errores en un porcentaje bajo de peticiones.|
+|25:00|6|Luego de aumentar a 6 usuarios por segundo la aplicación en algunos casos supero la métrica del uso del 180% de CPU y la aplicación generaba errores en un porcentaje mayor de peticiones.|
+|30:00|7|Luego de aumentar a 7 usuarios por segundo la aplicación en algunos casos supero la métrica del uso del 180% de CPU y la aplicación generaba errores en un porcentaje mayor de peticiones.|
+|35:00|8|Luego de aumentar a 8 usuarios por segundo la aplicación superó la métrica del uso del 300%(CPU máxima de grupo) de CPU y la aplicación dejó de funcionar.|
+
+**Resultado pruebas con 5, 6 y 7 usuarios concurrentes por segundo**
+
+![usuario 5 al 7](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/a40f1460-0f2a-4039-8400-ca916fb68d06)
+
+**Resultados con 8 usuarios concurrentes por segundo** 
+
+![usuarios 8](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/9c5a8450-c358-46ed-b605-cf453cb3a52c)
+
+**Tiempos de respuesta**
+
+![tiempos de respuestas](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/23523ae6-a672-4b91-9901-adea79d5c9b0)
+
+![tabla tiempos de respuesta](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/bbd385fe-4324-4ca9-a7fe-89a4f7441d91)
+
+**Capacidad del sistema Vs Uso de la CPU**
+
+![capacidad del sistema vs uso cpu](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/aea45a27-f051-448d-aa46-fb985dc47694)
 
 
 #### Conclusiones
 
 A medida que se incrementó la cantidad de usuarios concurrentes por segundo, se observó un aumento en el uso máximo de la CPU y la memoria de la aplicación.
-Las pruebas revelaron que la aplicación pudo manejar una cierta cantidad de solicitudes concurrentes antes de experimentar problemas de rendimiento y recursos. Este maximo ronda las 30 peticiones a la vez. A medida que se superan estos límites, se produjeron problemas de latencia y un mayor uso de los recursos del sistema.
+Las pruebas revelaron que la aplicación pudo manejar una cierta cantidad de solicitudes concurrentes antes de experimentar problemas de rendimiento y recursos. Este máximo ronda las 30 peticiones a la vez. A medida que se superan estos límites, se produjeron problemas de latencia y un mayor uso de los recursos del sistema.
 A medida que se incrementó la concurrencia, se empezaron a notar problemas con la conexión a la base de datos debido a un elevado número de conexiones abiertas. Esto provocó un aumento en el porcentaje de solicitudes fallidas.
 Los resultados indican que la aplicación requiere una planificación cuidadosa en términos de capacidad y administración de recursos para manejar un número específico de usuarios concurrentes. Estos resultados son valiosos para determinar el límite superior de concurrencia que la aplicación puede manejar sin degradación del rendimiento.
 Los problemas de recursos y de conexión a la base de datos sugieren que podría ser necesario optimizar la infraestructura y la lógica de la aplicación para manejar mejor la concurrencia y reducir el uso excesivo de recursos.
