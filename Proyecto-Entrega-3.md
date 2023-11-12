@@ -40,7 +40,7 @@
 ## Modelo de despliegue
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/1b7df1fc-3ba8-42ae-8da1-75b251454574)
 
-# Consideraciones
+# Conclusiones y Consideraciones
 - A continuación, se muestran las reglas definidas de autoescalamiento.
  
 ![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/7c1fd5e8-99ea-4ea5-bdf8-e73009ab1077)
@@ -49,6 +49,8 @@
 
 - El número mínimo de instancias para las pruebas es uno y con máximo de 3.
 
+- Cuando el grupo de instancias crea una nueva máquina se configuró un tiempo de inicialización de 90 segundos, dado que este es el tiempo necesario para que se inicien todos los servicios en el sistema operativo y se estabilice el uso de recursos, si este valor fuera menor el balancer podría estar creando otra instancia de manera errónea por considerar que el uso de recursos supera la métrica del 60%.
+
 - El load balancer usa como frontend una ip estática reservada.
 
 - El load balancer usa como backend un instance group que contiene las instancias de la capa web.
@@ -56,5 +58,7 @@
 - También se implementó un nuevo endpoint para el health check.
 
 ![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/ebb29993-6d4a-4ffd-9cf4-8a19a35e0bf1)
+
+
 
 
