@@ -165,7 +165,7 @@ Podemos concluir que la aplicación requiere una configuración de instancias co
 
 #### Prueba realizada: 
 
-Se procesaron 10 archivos de 1.3 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del **worker**.  
+Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del **worker**.  
 
 
 #### Captura de los datos: 
@@ -173,3 +173,84 @@ Se procesaron 10 archivos de 1.3 MB con una duración de 44 segundos en formato 
 Con el uso de la herramienta **top** se capturó el uso de memoria RAM y % de uso de la CPU mientras los 10 archivos estaban siendo procesados, estos datos fueron luego exportados a un archivo de excel en donde se generaron las gráficas que podrá ver en la parte de abajo. 
 
 #### Resultados observados:  
+
+- Tiempo promedio de conversión: 13 segundos 
+
+- Tiempo máximo: 29 segundos 
+
+- Tiempo mínimo: 8 segundos 
+
+- %CPU máximo: 86% 
+
+- RAM máxima: 531 MB 
+ 
+
+#### Conclusión:  
+
+Debido a la naturaleza del servicio que se encuentra suscrito a una cola de mensajes donde cada uno es procesado de manera serial hemos notados que:  
+
+- El servicio no será afectado por la alta concurrencia en el API. 
+
+- La app para hacer la conversión de archivos hace uso eficiente de los recursos disponibles en la máquina. 
+
+- La mejor manera de reducir el tiempo de conversión por archivos es con el incremento de CPU. 
+
+- También se puede concluir que el servicio podría ser replicado en múltiples instancias con el fin de procesar múltiples archivos en paralelo para mejorar los tiempo de respuesta.  
+
+#### Resultado de las pruebas: 
+
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/84d1dc66-ce97-4d5c-9409-54d9c33fa88e)
+
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/da0ac409-fb92-42e5-8504-8db6600246d2)
+
+
+Tiempo | #Archivo procesado | % CPU | RAM Mb
+-- | -- | -- | --
+1:57:57 |   | 0 | 343,9
+1:58:00 |   | 0 | 343,8
+1:58:03 |   | 0,2 | 344,5
+1:58:06 |   | 22,7 | 497,1
+1:58:09 |   | 84,3 | 524,7
+1:58:12 |   | 86,6 | 525,8
+1:58:15 |   | 49,7 | 528,2
+1:58:18 |   | 86 | 529,5
+1:58:21 | 1 | 85,2 | 530,2
+1:58:24 |   | 49,7 | 526,9
+1:58:27 |   | 86,5 | 527,7
+1:58:30 | 2 | 67,2 | 428,3
+1:58:33 |   | 68,5 | 528,8
+1:58:36 |   | 85,7 | 528,8
+1:58:39 | 3 | 50,8 | 477,9
+1:58:42 |   | 84,3 | 528,2
+1:58:45 |   | 85,3 | 528,9
+1:58:48 | 4 | 49,7 | 525,9
+1:58:51 |   | 86,4 | 526,9
+1:58:54 |   | 85,5 | 527,4
+1:58:57 | 5 | 49,3 | 526,1
+1:59:00 |   | 85,1 | 526,6
+1:59:03 | 6 | 67,5 | 444,3
+1:59:06 |   | 68,5 | 527
+1:59:09 |   | 85,7 | 527,2
+1:59:12 | 7 | 50,8 | 482,5
+1:59:15 |   | 84,6 | 524,2
+1:59:18 |   | 86,9 | 524,9
+1:59:21 |   | 79,1 | 528,9
+1:59:24 | 8 | 28,8 | 525,9
+1:59:27 |   | 60,6 | 526,3
+1:59:30 |   | 69,1 | 526,6
+1:59:33 |   | 59 | 530,6
+1:59:36 |   | 63,7 | 530,8
+1:59:39 |   | 61,8 | 531
+1:59:42 |   | 63,4 | 531,3
+1:59:45 |   | 71,9 | 531,5
+1:59:48 |   | 49,8 | 531,5
+1:59:51 | 9 | 27,9 | 442,4
+1:59:54 |   | 72,1 | 527,1
+1:59:57 |   | 75,9 | 527,4
+2:00:00 |   | 49,8 | 527,6
+2:00:03 |   | 76,3 | 527,9
+2:00:06 |   | 53,4 | 527,9
+2:00:09 |   | 76,5 | 528,1
+2:00:13 |   | 70 | 528,1
+2:00:16 |   | 59,6 | 528,6
+2:00:19 | 10 | 78,3 | 528,5
