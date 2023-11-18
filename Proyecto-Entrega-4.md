@@ -43,6 +43,12 @@
 
 # Conclusiones y Consideraciones
 - A continuación, se muestran las reglas definidas de autoescalamiento.
+
+# Autoescalamiento Worker
+
+Para el proceso de autoescalamiento del worker se implemento cloud Pub/Sub con estrategia pull donde múltiples instancias comparten el mismo subscription, los mensaje se entregan una sola vez a una de las instancias, cada instancias procesa una tarea a la vez y cuando una instancia falla la cola tiene un tiempo de vida definido en 10 minutos para volver a poner el mensaje disponible para que otra instancia le haga pull. 
+
+# Autoescalamiento API
  
 ![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/7c1fd5e8-99ea-4ea5-bdf8-e73009ab1077)
 
