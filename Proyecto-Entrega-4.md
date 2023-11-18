@@ -27,7 +27,7 @@
 
 # Vista funcional
 ## Modelo componente - conector
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/ae4554d5-5d35-4b98-b730-216caa8d907c)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/f444dc0f-7155-4cdd-9102-1240bf68396e)
 
 # Vista información
 ## Modelo de clases
@@ -38,7 +38,8 @@
 
 # Vista de despliegue
 ## Modelo de despliegue
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/1b7df1fc-3ba8-42ae-8da1-75b251454574)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/c034ea5e-e6bd-42c5-b7b1-4b35e1e140eb)
+
 
 # Conclusiones y Consideraciones
 - A continuación, se muestran las reglas definidas de autoescalamiento.
