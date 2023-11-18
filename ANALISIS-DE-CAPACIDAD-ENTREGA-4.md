@@ -60,9 +60,15 @@ La prueba total durará 60 minutos y se empezará con un usuario concurrente por
 
 Información técnica asociada con: 
 
-![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/62857766-78e7-4c91-ab65-ae2100163e86)
+| Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Instancia GCP 
+|---------------------|-------------------------|-------------------------|-------------------------
+|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, VMs GCP, load balancer | web-api 
+|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, VMs GCP | worker 
+|Mensajería asincrona | Gestionar los mensajes de las tareas para que puedan ser procesadas |Cloud Pub/Sub | Cloud Pub/Sub
+|Almacenamiento archivos| Recurso compartido para almacenamiento de archivos | Cloud Storage | Cloud Storage 
+|HTTP Load Balancer| Recurso de red que balancea la carga entre las instancias activas de la capa web| Load Balancing | Load Balancer 
 
-Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-3)
+Podrán encontrar información completa de la arquitectura en el siguiente enlace. [aqui](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/wiki/Proyecto-Entrega-4)
 
 - Cada maquina virtual es del tipo [e2-small](https://gcloud-compute.com/e2-small.html) (2 vCPU, 2 GB de RAM y 10 GM de almacenamiento) 
 
