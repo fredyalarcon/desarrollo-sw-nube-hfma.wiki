@@ -38,8 +38,7 @@
 
 # Vista de despliegue
 ## Modelo de despliegue
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/c034ea5e-e6bd-42c5-b7b1-4b35e1e140eb)
-
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/9a13ee7f-bd1d-4997-865f-14c1ca4e734d)
 
 # Conclusiones y Consideraciones
 - A continuación, se muestran las reglas definidas de autoescalamiento.
