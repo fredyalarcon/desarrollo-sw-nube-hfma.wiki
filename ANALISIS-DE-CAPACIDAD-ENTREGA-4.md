@@ -1,60 +1,166 @@
 # 1.  Escenario y Pruebas de Estrés Worker
 
-## Plan de pruebas 
+## Plan de pruebas  
 
-### Objetivo
+  
 
-### Objetivos específicos
+### Objetivo 
 
-### Descripción general
+  
 
-### Escenario Capa Batch (Worker)
+Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos en situaciones de alta carga con las modificaciones que se realizan utilizando funcionalidades propias de la nube 
 
-### Tipos de pruebas
+  
 
-### Configuración del sistema
+### Objetivos específicos 
 
-### Herramientas para la prueba
+  
 
+* Determinar la capacidad de auto escalamiento basándose en métricas de la capa batch (worker). 
 
-* **Apache JMeter Version 5.6.2:**: es una herramienta de código abierto desarrollada por la Apache Software Foundation y se utiliza principalmente para probar el rendimiento de aplicaciones web y servicios. 
+  
 
-* **Monitoring Instance Group:**: Esta herramienta de GCP nos permite realizar un monitoreo sobre los recursos en uso en el grupo de instancias. La herramienta nos muestra métricas como % de utilización de CPU, número de instancias, uso de red, entre otras. 
+* Determinar el tiempo promedio y total de conversión de archivos con múltiples instancias del worker. 
 
-### Métricas de evaluación
+  
 
-Las métricas que se evaluarán durante las pruebas incluyen: 
+* Determinar la funcionalidad de suscripciones tipo pull de Pub/Sub para auto escalar la capa batch. 
 
-* Tasa de errores. 
+  
 
-* Solicitudes por segundo. 
+### Descripción general 
 
-* Tiempo por solicitud 
+  
 
-* Tiempo promedio en atender una solicitud en grupo
+Se va a probar la capa batch creando 100 mensajes en el tópico de tareas en Pub/Sub, estos mensajes deben ser procesados inicialmente por una instancia, debido a que una única instancia es capaz de procesar un solo un video en 15 segundos con el uso casi total de CPU, se espera que la estrategia de auto escalamiento genere la creación de otra instancia nueva hasta llegar al máximo de cinco.  
 
-* Tiempo promedio en atender una sola petición 
+  
 
-* Porcentaje de utilización de los recursos de cómputo. 
+### Escenario Capa Batch (Worker) 
 
-### Riesgos
+  
 
-No se va a medir lo siguiente: 
+100 mensajes en el tópico listo para ser procesado, se espera que las 5 maquinas procesen los mensajes en paralelo. 
 
-* Rendimiento de la base de datos. 
+  
 
-* Rendimiento de la cola Pub/Sub 
+### Tipos de pruebas 
 
-* Las pruebas se van a realizar con archivos de tamaño de 1,3 MB debido a que la herramienta seleccionada(Jmeter) para realizar las solicitudes afecta las pruebas cuando se envían archivos de gran tamaño(10MB).
+  
 
-La conversión de archivos únicamente se realizará con archivos MP4 a AVI. 
+Prueba de Capacidad: para determinar la capacidad y el tiempo máximo de conversión de 100 archivos con 5 instancias del worker. 
 
-## Resultados y conclusiones
+  
 
-#### Prueba realizada: 
+### Configuración del sistema 
 
-Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del **worker**.  
+  
 
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/ea1e607d-8761-41c9-a2cd-fded4ef03c2c) 
+
+  
+
+  
+
+### Herramientas para la prueba 
+
+  
+
+  
+
+* **Apache JMeter Version 5.6.2:**: es una herramienta de código abierto desarrollada por la Apache Software Foundation y se utiliza principalmente para probar el rendimiento de aplicaciones web y servicios.  
+
+  
+
+* **Monitoring Instance Group:**: Esta herramienta de GCP nos permite realizar un monitoreo sobre los recursos en uso en el grupo de instancias. La herramienta nos muestra métricas como % de utilización de CPU, número de instancias, uso de red, entre otras.  
+
+  
+
+### Métricas de evaluación 
+
+  
+
+Las métricas que se evaluarán durante las pruebas incluyen:  
+
+  
+
+* Tasa de errores.  
+
+  
+
+* Tiempo por proceso  
+
+  
+
+* Tiempo total en atender todas las tareas 
+
+  
+
+* Tiempo promedio en atender una sola tarea  
+
+  
+
+* Porcentaje de utilización de los recursos de cómputo.  
+
+  
+
+### Riesgos 
+
+  
+
+No se va a medir lo siguiente:  
+
+  
+
+* Rendimiento de la base de datos.  
+
+  
+
+* Rendimiento de la cola Pub/Sub  
+
+  
+
+* Las pruebas se van a realizar con archivos de tamaño de 1,3 MB debido a que la herramienta seleccionada (Jmeter) para realizar las solicitudes afecta las pruebas cuando se envían archivos de gran tamaño(10MB). 
+
+  
+
+La conversión de archivos únicamente se realizará con archivos MP4 a AVI.  
+
+  
+
+## Resultados y conclusiones 
+
+  
+
+#### Prueba realizada:  
+
+  
+
+Se procesaron 100 mensajes desde el tópico de tareas en Pub/Sub, con un tiempo total de ejecución de 10 minutos y 56 segundos, un tiempo promedio de 6.56 segundos por video. Estos valores se lograron con 5 instancias, las cuales escalaron como se puede ver a continuación:  
+
+  
+
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/5d5cc37d-fd04-437b-a9c8-e9963a10ace9) 
+
+  
+
+En el siguiente screenshot se refleja una foto de todas las instancias procesando tareas de conversión al mismo tiempo:  
+
+  
+
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/3bd480d8-0f53-4513-ae49-0dfcc1db30a9) 
+
+  
+
+#### Conclusiones 
+
+  
+
+Del resultado de las pruebas se puede decir que: Debido a la baja capacidad de una única instancia para procesar videos por las limitaciones de CPU, el auto escalamiento siempre será necesario después que una instancia empiece a procesar uno o más videos, por tanto se recomienda aumentar las capacidades de la maquina base para poder soportar varios videos a la vez antes de superar la métrica del uso de la CPU (60%), de esta manera se auto escalaria solo cuando la maquina tenga en la cola de mensajes más videos de los que puede procesar.  
+
+  
+
+Con la configuración actual se logró procesar hasta un máximo de 5 videos a la vez con el uso de todas las instancias del instance group, lo que quiere decir que a medida que se aumenta la cantidad de máquinas es posible reducir el tiempo total de conversión de todos los videos en la cola. 
 
 # 2.  Escenario y Pruebas de Estrés API REST
 
