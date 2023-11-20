@@ -45,7 +45,10 @@
 
 # Autoescalamiento Worker
 
-Para el proceso de autoescalamiento del worker se implemento cloud Pub/Sub con estrategia pull donde múltiples instancias comparten el mismo subscription, los mensaje se entregan una sola vez a una de las instancias, cada instancias procesa una tarea a la vez y cuando una instancia falla la cola tiene un tiempo de vida definido en 10 minutos para volver a poner el mensaje disponible para que otra instancia le haga pull. 
+Para el proceso de autoescalamiento del worker se implemento cloud Pub/Sub con estrategia pull donde múltiples instancias comparten el mismo subscription, los mensaje se entregan de un maximo de 5 por vez a una de las instancias, cada instancias procesa una tarea a la vez y cuando una instancia falla la cola tiene un tiempo de deadline definido en 60 segundos para volver a poner el mensaje disponible para que otra instancia le haga pull, una vez la instancia termina con sus 5 mensajes hara pull de otros 5 como maximo de los disponibles en la subscrition. 
+
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/b664a281-c70e-4b24-a07c-599ad48ad72d)
+
 
 # Autoescalamiento API
  
