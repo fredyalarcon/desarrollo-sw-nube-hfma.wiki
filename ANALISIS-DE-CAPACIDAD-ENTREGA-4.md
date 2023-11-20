@@ -1,4 +1,62 @@
-# Escenario y Pruebas de Estrés API REST y Batch
+# 1.  Escenario y Pruebas de Estrés Worker
+
+## Plan de pruebas 
+
+### Objetivo
+
+### Objetivos específicos
+
+### Descripción general
+
+### Escenario Capa Batch (Worker)
+
+### Tipos de pruebas
+
+### Configuración del sistema
+
+### Herramientas para la prueba
+
+
+* **Apache JMeter Version 5.6.2:**: es una herramienta de código abierto desarrollada por la Apache Software Foundation y se utiliza principalmente para probar el rendimiento de aplicaciones web y servicios. 
+
+* **Monitoring Instance Group:**: Esta herramienta de GCP nos permite realizar un monitoreo sobre los recursos en uso en el grupo de instancias. La herramienta nos muestra métricas como % de utilización de CPU, número de instancias, uso de red, entre otras. 
+
+### Métricas de evaluación
+
+Las métricas que se evaluarán durante las pruebas incluyen: 
+
+* Tasa de errores. 
+
+* Solicitudes por segundo. 
+
+* Tiempo por solicitud 
+
+* Tiempo promedio en atender una solicitud en grupo
+
+* Tiempo promedio en atender una sola petición 
+
+* Porcentaje de utilización de los recursos de cómputo. 
+
+### Riesgos
+
+No se va a medir lo siguiente: 
+
+* Rendimiento de la base de datos. 
+
+* Rendimiento de la cola Pub/Sub 
+
+* Las pruebas se van a realizar con archivos de tamaño de 1,3 MB debido a que la herramienta seleccionada(Jmeter) para realizar las solicitudes afecta las pruebas cuando se envían archivos de gran tamaño(10MB).
+
+La conversión de archivos únicamente se realizará con archivos MP4 a AVI. 
+
+## Resultados y conclusiones
+
+#### Prueba realizada: 
+
+Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del **worker**.  
+
+
+# 2.  Escenario y Pruebas de Estrés API REST
 
 ## Plan de pruebas 
 
@@ -118,14 +176,6 @@ No se va a medir lo siguiente:
 La conversión de archivos únicamente se realizará con archivos MP4 a AVI. 
 
 ## Resultados y conclusiones
-
-
-### Escenario Capa Batch (Worker)
-
-#### Prueba realizada: 
-
-Se procesaron 10 archivos de 1.4 MB con una duración de 44 segundos en formato mp4 para ser convertidos a formato avi, las 12 tareas estaban en la cola de mensajes y fueron procesadas luego de iniciar el servicio del **worker**.  
-
 
 #### Captura de los datos: 
 
