@@ -32,7 +32,7 @@ Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos
 
   
 
-Se va a probar la capa batch creando 100 mensajes en el tópico de tareas en Pub/Sub, estos mensajes deben ser procesados inicialmente por una instancia, debido a que una única instancia es capaz de procesar un solo un video en 15 segundos con el uso casi total de CPU, se espera que la estrategia de auto escalamiento genere la creación de otra instancia nueva hasta llegar al máximo de cinco.  
+Se va a probar la capa batch creando 100 mensajes en el tópico de tareas en Pub/Sub, estos mensajes deben ser procesados inicialmente por una instancia, debido a que una única instancia es capaz de procesar un solo video en 15 segundos con el uso casi total de CPU, se espera que la estrategia de auto escalamiento genere la creación de otra instancia nueva hasta llegar al máximo de cinco.  
 
   
 
