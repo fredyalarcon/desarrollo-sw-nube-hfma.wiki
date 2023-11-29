@@ -12,12 +12,12 @@
 |Plataforma de procesamiento|Google Cloud Run|
 
 ### Componentes
-| Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Instancia GCP 
+| Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Servicios GCP 
 |---------------------|-------------------------|-------------------------|-------------------------
-|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Google cloud run | web-api 
-|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Google cloud run | worker 
-|Mensajería asíncrona | Gestionar los mensajes de las tareas para que puedan ser procesadas |Cloud Pub/Sub | Cloud Pub/Sub
-|Almacenamiento archivos| Recurso compartido para almacenamiento de archivos | Cloud Storage | Cloud Storage  
+|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Google cloud run | Cloud run api-converter
+|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Google cloud run | Cloud run worker-converter 
+|Mensajería asíncrona | Gestionar los mensajes de las tareas para que puedan ser procesadas |Cloud Pub/Sub | Cloud Pub/Sub 
+|Almacenamiento archivos| Recurso compartido para almacenamiento de archivos | Cloud Storage | Cloud Storage bucket-web-converter 
 
 # Vista de contexto
 ## Modelo de contexto
@@ -36,7 +36,7 @@
 
 # Vista de despliegue
 ## Modelo de despliegue
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/9a13ee7f-bd1d-4997-865f-14c1ca4e734d)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/39e39db2-b6c4-4cca-adec-ac766bba6c43)
 
 # Conclusiones y Consideraciones
 - A continuación, se muestran las reglas definidas de autoescalamiento.
