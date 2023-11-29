@@ -21,11 +21,11 @@
 
 # Vista de contexto
 ## Modelo de contexto
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/964c7bae-0c41-4a40-93fd-44a8bdc29c35)
+
 
 # Vista funcional
 ## Modelo componente - conector
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/7f942b6e-ed4c-4916-9f70-738b56f117d2)
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/964c7bae-0c41-4a40-93fd-44a8bdc29c35)
 
 # Vista información
 ## Modelo de clases
