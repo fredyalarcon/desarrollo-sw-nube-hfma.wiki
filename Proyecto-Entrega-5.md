@@ -8,18 +8,16 @@
 |Servicio de mensajería asincrono | Cloud Pub/Sub |
 |Frameworks de desarrollo | Flask |
 |Servicio de almacenamiento archivos | Cloud Storage |
-|Instancias | Máquinas virtuales en GCP |
 |Instancia Base de datos| Google Cloud SQL |
-|Balanceador de carga| External Application Load Balancer GCP |
+|Plataforma de procesamiento|Google Cloud Run|
 
 ### Componentes
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Instancia GCP 
 |---------------------|-------------------------|-------------------------|-------------------------
-|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, VMs GCP, load balancer | web-api 
-|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, VMs GCP | worker 
-|Mensajería asincrona | Gestionar los mensajes de las tareas para que puedan ser procesadas |Cloud Pub/Sub | Cloud Pub/Sub
-|Almacenamiento archivos| Recurso compartido para almacenamiento de archivos | Cloud Storage | Cloud Storage 
-|HTTP Load Balancer| Recurso de red que balancea la carga entre las instancias activas de la capa web| Load Balancing | Load Balancer 
+|API | Gestiona la creación de los usuarios, generación del token y las tareas de conversión de archivos. | Python Flask, Mysql, Google cloud run | web-api 
+|Worker | Procesa la conversión del archivo. | Python Flask, Mysql, Google cloud run | worker 
+|Mensajería asíncrona | Gestionar los mensajes de las tareas para que puedan ser procesadas |Cloud Pub/Sub | Cloud Pub/Sub
+|Almacenamiento archivos| Recurso compartido para almacenamiento de archivos | Cloud Storage | Cloud Storage  
 
 # Vista de contexto
 ## Modelo de contexto
