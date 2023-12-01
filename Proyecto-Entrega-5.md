@@ -9,7 +9,7 @@
 |Frameworks de desarrollo | Flask |
 |Servicio de almacenamiento archivos | Cloud Storage |
 |Instancia Base de datos| Google Cloud SQL |
-|Plataforma de procesamiento|Google Cloud Run|
+|Plataforma de ejecución |Google Cloud Run|
 
 ### Componentes
 | Listado de componentes  | Propósito y comportamiento esperado | Tecnología Asociada | Servicios GCP 
