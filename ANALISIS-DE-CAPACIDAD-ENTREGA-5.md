@@ -33,6 +33,8 @@ Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos
   
 
 Se va a probar la aplicación creando 100 mensajes, estos mensajes deben ser procesados inicialmente por un único contenedor, debido a que una única instancia es capaz de procesar un solo video en 15 segundos con el uso casi total de CPU, se espera que la estrategia de auto escalamiento genere la creación otros contenedores, para lo cuál se quiere determinar si el rendimiento es mayor o menor según la entrega anterior.  
+
+
   
 
 ### Escenario Capa Batch (Worker) 
@@ -129,7 +131,12 @@ La conversión de archivos únicamente se realizará con archivos MP4 a AVI.
 Inicialmente se hicieron unas pruebas en el worker con contenedores de un core de CPU y 2 GB de ram, pero no fue posible procesar los archivos debido a problemas de desbordamiento de memoria. 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/9c3a4591-23d4-4c44-ac9b-28070f12f914)
 
-Para solucionar el problema se modifico el contenedor para contar con los mismos recursos de las pruebas de semanas anteriores dos core de CPU con 8 GB de ram, al repetir las pruebas se procesaron los 100 mensajes enviados desde el tópico de tareas en Pub/Sub, con un tiempo total de ejecución de 5 minutos y 30 segundos, un tiempo promedio de 3.30 segundos por video. Estos valores se lograron con 5 contenedores, los cuales escalaron como se puede ver a continuación:  
+Para solucionar el problema se modifico el contenedor para contar con los mismos recursos de las pruebas de semanas anteriores dos core de CPU con 8 GB de ram.
+
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/0fc9ef2d-92c0-4fb1-89f2-b018b1643efa)
+
+
+Al repetir las pruebas se procesaron los 100 mensajes enviados desde el tópico de tareas en Pub/Sub, con un tiempo total de ejecución de 5 minutos y 30 segundos, un tiempo promedio de 3.30 segundos por video. Estos valores se lograron con 5 contenedores, los cuales escalaron como se puede ver a continuación:  
 
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/e9a23e21-4fb5-4c86-8f80-5f75d31e1d71)
   
