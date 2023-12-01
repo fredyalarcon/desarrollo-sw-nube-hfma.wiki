@@ -16,7 +16,7 @@ Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos
 
   
 
-* Determinar la capacidad de auto escalamiento basándose en métricas de la capa batch (worker). 
+* Determinar la capacidad del servicio Cloud run para desplegar el API y el worker. 
 
   
 
@@ -24,7 +24,7 @@ Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos
 
   
 
-* Determinar la funcionalidad de suscripciones tipo pull de Pub/Sub para auto escalar la capa batch. 
+* Determinar la funcionalidad de suscripciones tipo push de Pub/Sub y el funcionamiento auto escalamiento de la capa batch. 
 
   
 
@@ -32,39 +32,23 @@ Evaluar la capacidad y la estabilidad de la aplicación de conversión de videos
 
   
 
-Se va a probar la capa batch creando 100 mensajes en el tópico de tareas en Pub/Sub, estos mensajes deben ser procesados inicialmente por una instancia, debido a que una única instancia es capaz de procesar un solo video en 15 segundos con el uso casi total de CPU, se espera que la estrategia de auto escalamiento genere la creación de otra instancia nueva hasta llegar al máximo de cinco.  
-
+Se va a probar la capa batch creando 100 mensajes en el tópico de tareas en Pub/Sub, estos mensajes deben ser procesados inicialmente por un único contenedor, debido a que una única instancia es capaz de procesar un solo video en 15 segundos con el uso casi total de CPU, se espera que la estrategia de auto escalamiento genere la creación otros contenedores, para lo cuál se quiere determinar si el rendimiento es mayor o menor según la entrega anterior.  
   
 
 ### Escenario Capa Batch (Worker) 
 
+
+100 mensajes en el tópico listo para ser procesado, se espera que el servicio Cloud run ejecute todos los mensajes y auto escale a un numero de contenedores que sea necesario para dicha carga.
+
   
-
-100 mensajes en el tópico listo para ser procesado, se espera que las 5 maquinas procesen los mensajes en paralelo. 
-
-  
-
 ### Tipos de pruebas 
 
   
 
-Prueba de Capacidad: para determinar la capacidad y el tiempo máximo de conversión de 100 archivos con 5 instancias del worker. 
-
+Prueba de Capacidad: para determinar la capacidad y el tiempo máximo de conversión de 100 archivos con Cloud run. 
   
 
-### Configuración del sistema 
-
-  
-
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/ea1e607d-8761-41c9-a2cd-fded4ef03c2c) 
-
-  
-
-  
-
-### Herramientas para la prueba 
-
-  
+### Herramientas para la prueba   
 
   
 
@@ -72,7 +56,7 @@ Prueba de Capacidad: para determinar la capacidad y el tiempo máximo de convers
 
   
 
-* **Monitoring Instance Group:**: Esta herramienta de GCP nos permite realizar un monitoreo sobre los recursos en uso en el grupo de instancias. La herramienta nos muestra métricas como % de utilización de CPU, número de instancias, uso de red, entre otras.  
+* **Cloud run metrics:**: Esta herramienta de GCP nos permite realizar un monitoreo sobre los recursos en Cloud run.  
 
   
 
@@ -134,8 +118,10 @@ La conversión de archivos únicamente se realizará con archivos MP4 a AVI.
 
 #### Prueba realizada:  
 
-  
+Inicialmente se hicieron unas pruebas en el worker con contenedores de un core de CPU y 2 GB de ram, pero no fue posible procesar los archivos debido a problemas de desbordamiento de memoria. 
+![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/9c3a4591-23d4-4c44-ac9b-28070f12f914)
 
+Para solucionar el problema se modifico el contenedor para contar con los mismos recursos de las pruebas de semanas anteriores dos core de CPU con 8 GB de ram,  
 Se procesaron 100 mensajes desde el tópico de tareas en Pub/Sub, con un tiempo total de ejecución de 10 minutos y 56 segundos, un tiempo promedio de 6.56 segundos por video. Estos valores se lograron con 5 instancias, las cuales escalaron como se puede ver a continuación:  
 
   
