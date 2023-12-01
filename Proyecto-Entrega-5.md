@@ -39,30 +39,6 @@
 ![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124097969/39e39db2-b6c4-4cca-adec-ac766bba6c43)
 
 # Conclusiones y Consideraciones
-- A continuación, se muestran las reglas definidas de autoescalamiento.
+- A continuación, se muestran las reglas definidas de auto escalamiento.
 
-# Autoescalamiento Worker
-
-Para el proceso de autoescalamiento del worker se implemento cloud Pub/Sub con estrategia pull donde múltiples instancias comparten el mismo subscription, los mensaje se entregan de un máximo de 5 por vez a una de las instancias, cada instancias procesa una tarea a la vez y cuando una instancia falla la cola tiene un tiempo de deadline definido en 60 segundos para volver a poner el mensaje disponible para que otra instancia le haga pull, una vez la instancia termina con sus 5 mensajes hara pull de otros 5 como máximo de los disponibles en la subscrition del topic. 
-
-El grupo de instancias tiene como máximo cinco maquinas y la señal de autoescalamiento será despues de 60% de uso de CPU una sola instancia.
-
-![image](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/123336163/b664a281-c70e-4b24-a07c-599ad48ad72d)
-
-# Autoescalamiento API
- 
-![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/7c1fd5e8-99ea-4ea5-bdf8-e73009ab1077)
-
-- La seña de autoescalamiento es 60% de usabilidad de la CPU, este valor fue resultado de las pruebas de la semana pasada donde se evidenció que por encima del 60% las peticiones fallaban en una sola instancia.
-
-- El número mínimo de instancias para las pruebas es uno y con máximo de 3.
-
-- Cuando el grupo de instancias crea una nueva máquina se configuró un tiempo de inicialización de 90 segundos, dado que este es el tiempo necesario para que se inicien todos los servicios en el sistema operativo y se estabilice el uso de recursos, si este valor fuera menor el balancer podría estar creando otra instancia de manera errónea por considerar que el uso de recursos supera la métrica del 60%.
-
-- El load balancer usa como frontend una ip estática reservada.
-
-- El load balancer usa como backend un instance group que contiene las instancias de la capa web.
-
-- También se implementó un nuevo endpoint para el health check.
-
-![imagen](https://github.com/fredyalarcon/desarrollo-sw-nube-hfma/assets/124268392/ebb29993-6d4a-4ffd-9cf4-8a19a35e0bf1)
+Para el API y el worker se implemento Cloud run, realizando las modificaciones correspondientes en el código para crear la imagen y configurar las conexiones necesarias en Cloud run fue posible configurar ambos servicios de una más fácil que en las entregas anteriores. Respecto al auto escalamiento consideramos a pesar del poco control que tenemos en los servicios tipo PaaS para configurarlo, este brinda suficientes beneficios para lograr el objetivo planteado en nuestras pruebas.
